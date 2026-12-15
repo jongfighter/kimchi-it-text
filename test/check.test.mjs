@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { checkText } from '../lib/check.mjs';
 import { decodeBuffer } from '../lib/text.mjs';
+import { lostFacts } from '../lib/facts.mjs';
+import { fixText } from '../lib/fixes.mjs';
 
 const ids = (t, o) => checkText(t, o).map((v) => v.id);
 const count = (t) => checkText(t).length;
@@ -18,6 +24,7 @@ test('규칙 양성: 분류마다 1건 이상', () => {
     ['PREC_BYTE_EQUAL', '두 파일이 바이트 단위로 동일하다.'],
     ['ASSERT_DIRECT', '단도직입적으로 말한다.'],
     ['ASSERT_SILENT', '작업이 조용히 실패한다.'],
+    ['ASSERT_SILENT', '오류를 조용히 삼켰다.'],
     ['ASSERT_NOBODY', '아무도 이 함수를 호출하지 않는다.'],
     ['ASSERT_HALVES', '시간을 절반으로 줄인다.'],
     ['ASSERT_PERSONIFY', '두 검사가 의견이 달랐다.'],
@@ -81,6 +88,30 @@ test('이상한 글자', () => {
   for (const t of ['서울ㆍ부산을 잇는다.', '👨‍👩‍👧 가족이 모였다.']) assert.equal(count(t), 0, t);
 });
 
+test('괄호 한자 허용 규칙', () => {
+  const rows = [['검증(檢證)을 한다.', 0], ['検증한다.', 1], ['이 方法은 빠르다.', 1], ['檢證을 한다.', 1], ['검증(檢證確認)을 한다.', 1], ['검증(検証)을 한다.', 1], ['검증(检证)을 한다.', 1]];
+  for (const [t, n] of rows) assert.equal(count(t), n, t);
+});
+
+test('자형 목록: 값이 키로 다시 나오지 않는다', () => {
+  const m = JSON.parse(fs.readFileSync(new URL('../lib/hanja-variants.json', import.meta.url), 'utf8'));
+  for (const v of Object.values(m)) assert.ok(!(v in m), v);
+});
+
+test('--json 출력: 형식, 경로 미포함, m 20자 이하, 종료 코드', () => {
+  const f = path.join(os.tmpdir(), `kimchi-json-${process.pid}.md`);
+  fs.writeFileSync(f, '이 하네스는 테스트를 돌린다.\n검증(検証)을 한다.\n');
+  try {
+    const r = spawnSync(process.execPath, [new URL('../scripts/kimchi-check.mjs', import.meta.url).pathname.replace(/^\/(\w:)/, '$1'), '--json', f], { encoding: 'utf8' });
+    assert.equal(r.status, 1);
+    const j = JSON.parse(r.stdout);
+    assert.equal(j.n, j.v.length);
+    assert.ok(j.n >= 2);
+    for (const x of j.v) { assert.ok([...x.m].length <= 20); assert.ok(x.id in j.r); }
+    assert.ok(!r.stdout.includes(f) && !r.stdout.includes(os.tmpdir()));
+  } finally { fs.rmSync(f, { force: true }); }
+});
+
 test('코드·frontmatter·범위 밖 제외, 표·제목 적용', () => {
   assert.equal(count('```\n// 하네스 초기화\n```\n'), 0);
   assert.equal(count('설명은 `하네스`에 있다.'), 0);
@@ -105,4 +136,23 @@ test('인코딩: BOM과 CRLF, 깨진 바이트', () => {
   const bom = decodeBuffer(Buffer.from('\ufeff---\r\ntitle: 하네스\r\n---\r\n본문이다.\r\n', 'utf8'));
   assert.equal(count(bom), 0);
   assert.equal(decodeBuffer(Buffer.from([0xff, 0xfe, 0xff, 0xfe, 0xfd, 0xff, 0xc3, 0x28])), null);
+});
+
+test('사실 보존: 사라진 사실 수', () => {
+  const rows = [
+    ['2,000건을 처리했다.', '처리했다.', 1],
+    ['2,000건을 처리했다.\n\n다른 절이다.', '다른 절이다.\n\n2,000건을 처리했다.', 0],
+    ['2,000건이 쌓였다.', '2000건을 쌓았다.', 0],
+  ];
+  for (const [a, b, n] of rows) assert.equal(lostFacts(a, b).length, n, a);
+});
+
+test('기계 교정: 표', () => {
+  const rows = [
+    ['되어진다', '된다'], ['보여졌다', '보였다'], ['쓰여진', '쓰인'], ['나뉘어지는', '나뉘는'],
+    ['처리하는 것이 가능하다', '처리할 수 있다'], ['검증(検証)을', '검증(檢證)을'],
+    ['부풀려진 값', '부풀려진 값'], ['원하는 것이 가능하다', '원하는 것이 가능하다'], ['되어 진다', '되어 진다'],
+    ['개발에 있어서', '개발에 있어서'], ['캐시에 있어서 응답이 빠르다', '캐시에 있어서 응답이 빠르다'], ['```\n보여졌다\n```', '```\n보여졌다\n```'], ['`보여졌다`', '`보여졌다`'],
+  ];
+  for (const [a, b] of rows) assert.equal(fixText(a).text, b, a);
 });

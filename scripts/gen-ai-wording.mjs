@@ -35,17 +35,16 @@ export function generate() {
     'description: Use when a [kimchi-text] hook gives a rule ID, or Korean text has AI 직역어, 은유, 번역투, 즉석 약어.',
     '---',
     '',
-    '# AI 특유 표현과 대체어',
+    '# AI 특유 표현',
     '',
-    '`lib/rules.json`에서 생성한 표다. 직접 고치지 않는다. 금지 표현(활용형 포함)은 대체 표현으로 바꾼다.',
+    '`lib/rules.json`에서 생성했다. 직접 고치지 않는다. 활용형 포함 금지. 대체 표현은 훅 피드백과 `--json`이 알려 준다.',
     '',
   ];
   for (const [cat, rs] of groups) {
-    out.push(`## ${cat}`, '', '| 규칙 ID | 금지 표현 | 대체 표현 |', '|---|---|---|');
+    out.push(`## ${cat}`);
     for (const r of rs) {
-      const shown = r.pattern ? `\`${cell(display(r.pattern))}\`` : '(문서 전체 검사)';
-      const code = (x) => '`' + x + '`';
-      out.push(`| ${r.id} | ${r.scope === 'special' ? '(특수 검사)' : code(shown)} | ${code(cell(r.alt))} |`);
+      const shown = r.pattern ? cell(display(r.pattern)) : '(문서 전체 검사)';
+      out.push(`- ${r.id}: ${r.scope === 'special' ? '(특수 검사)' : '`' + shown + '`'}`);
     }
     out.push('');
   }

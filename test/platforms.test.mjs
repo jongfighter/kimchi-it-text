@@ -100,3 +100,12 @@ test('인코딩: 200KB 한글 stdin을 1바이트 어긋난 청크로 보내도 
   const code = await new Promise((r) => child.on('close', r));
   assert.deepEqual([code, err], [0, '']);
 });
+
+test('사실 보존 hook: Edit로 사라진 사실을 알린다', () => {
+  const f = path.join(tmp, 'facts.md');
+  fs.writeFileSync(f, '서버가 요청을 받는다.\n');
+  const p = { session_id: 'sess-' + Math.random(), cwd: tmp, hook_event_name: 'PostToolUse', tool_name: 'Edit', tool_input: { file_path: f, old_string: '2,000건을 ', new_string: '' }, tool_response: { originalFile: '서버가 2,000건을 요청을 받는다.\n', structuredPatch: [] } };
+  const r = run(p, 'claude');
+  assert.equal(r.code, 2);
+  assert.ok(r.err.includes('사라진 사실') && r.err.includes('2,000건'));
+});

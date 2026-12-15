@@ -11,7 +11,7 @@ AI가 쓴 한국어 문서를 실무자가 쓴 것처럼 읽히게 교정하는 
 | hook | 외부 도구 호출 | Notion, Jira, Confluence에 보내는 글을 보내기 전에 검사한다 |
 | skill | writing-guide | 작성 지침과 훅 안내에 반응하는 방법 |
 | skill | proofread | 기존 문서를 교정하는 절차 |
-| skill | ai-wording | 금지 표현과 대체어 표 |
+| skill | ai-wording | 금지 표현 목록 |
 | agent | structure-reviewer | 구조 점검(읽기 전용) |
 | agent | proofreader | 파일 직접 교정 |
 | agent | meaning-checker | 원본과 교정본의 사실 비교(읽기 전용) |
@@ -47,8 +47,18 @@ agy plugin install jongfighter/kimchi-text
 - 두괄식, 한 문장 75자 이내, 앞수식 15자 이내
 - 동사 중심 서술, 능동태와 행위 주체 명시
 - 조사 `의`와 접속 어미 반복 제한
-- 즉석 약어와 이상한 글자 금지
-- 직역어와 은유 금지. 전체 표는 `skills/ai-wording/SKILL.md`에 있다.
+- 즉석 약어와 이상한 글자 금지. 한글 단어 바로 뒤 괄호 안의 한국 자형 한자(`검증(檢證)`)는 허용한다. 한자 수가 앞 한글 음절 수 이하여야 하고, 일본 신자체·중국 간체(`검증(検証)`)는 위반이다.
+- 직역어와 은유 금지. 금지 표현 목록은 `skills/ai-wording/SKILL.md`에 있고, 대체 표현은 훅 피드백과 `--json`이 알려 준다.
+
+## 0.0.2 변경
+
+- 괄호 한자 허용 규칙, `--json` 출력, ai-wording 압축(대체 표현 열 삭제)
+
+## 사실 보존과 기계 교정
+
+`node scripts/kimchi-check.mjs --facts <전> <후>`는 수정 전 문서의 숫자+단위, 날짜, 버전, 인라인 코드, 영문 식별자를 수정 후 파일과 비교한다. 어디에도 남지 않은 것은 `{n, lost}` JSON으로 알리고 종료 코드 1을 돌려준다. 한글 이름·용어·조건은 확인하지 못한다. `--fix <파일>`은 이중 피동(`되어진다` -> `된다`), `하는 것이 가능하다`, 괄호 안 일본·간체 자형, 폭 없는 문자를 본문에서만 고치고 고친 건수를 출력한다. 줄바꿈, BOM, 유니코드 형태는 그대로 두고 고친 곳이 없으면 쓰지 않는다.
+
+훅은 Claude Write·Edit(`originalFile`)와 agy edit_file에서 같은 비교를 해 사라진 사실을 최대 5개까지 알린다. 이 안내는 반복 횟수에 들어가지 않고, Codex patch에는 아직 적용하지 않는다.
 
 ## 검사하지 않는 것
 
@@ -64,7 +74,7 @@ agy plugin install jongfighter/kimchi-text
 node scripts/kimchi-check.mjs docs/guide.md
 ```
 
-위반이 있으면 종료 코드 1을 돌려준다. Git pre-commit 훅에서 변경된 문서 경로를 인자로 넘기면 된다.
+위반이 있으면 종료 코드 1을 돌려준다. `--json`을 붙이면 위반을 짧은 JSON(`{n, v:[{id,l,m}], r}`)으로 stdout에 쓴다. proofread 스킬이 이 JSON을 proofreader에게 넘긴다. Git pre-commit 훅에서 변경된 문서 경로를 인자로 넘기면 된다.
 
 ## 테스트와 평가
 
