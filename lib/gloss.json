@@ -1,0 +1,5 @@
+{
+ "errorWords": ["alignment", "friction", "leverage", "ownership", "synergy", "bandwidth", "granularity", "empowerment", "resilience", "accountability", "touchpoint", "pain point", "deep dive", "north star", "mindset", "paradigm shift"],
+ "units": ["ms", "s", "sec", "min", "kg", "g", "mg", "km", "m", "cm", "mm", "px", "pt", "rem", "em", "hz", "khz", "mhz", "ghz", "kb", "mb", "gb", "tb", "kbps", "mbps", "gbps", "rpm", "fps", "dpi", "ppm", "bps", "qps", "rps", "tps", "iops", "kwh", "mv", "v", "w"],
+ "minRatio": 0.6
+}

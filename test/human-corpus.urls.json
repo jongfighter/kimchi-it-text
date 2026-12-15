@@ -1,0 +1,479 @@
+[
+ {
+  "url": "https://techblog.woowahan.com/7835/",
+  "date": "2022-04-12",
+  "domain": "it",
+  "split": "tune",
+  "chars": 17192,
+  "id": "01",
+  "sha256": "8de90dcb3597640a8680640ecb26d06d302e1946309aecc57c3bde646eadedfd"
+ },
+ {
+  "url": "https://techblog.woowahan.com/7242/",
+  "date": "2021-12-30",
+  "domain": "it",
+  "split": "tune",
+  "chars": 11185,
+  "id": "02",
+  "sha256": "dcc150eb55b777f9b310ba7e4a34d7639f5d80535b4883711ce8caa182c54c71"
+ },
+ {
+  "url": "https://techblog.woowahan.com/5825/",
+  "date": "2021-09-30",
+  "domain": "it",
+  "split": "heldout",
+  "chars": 13719,
+  "id": "03",
+  "sha256": "7615289948a4dc00140604641a72d2c75c87f89b3f303883601903a196b626fe"
+ },
+ {
+  "url": "https://techblog.woowahan.com/2687/",
+  "date": "2020-07-06",
+  "domain": "it",
+  "split": "tune",
+  "chars": 18412,
+  "id": "04",
+  "sha256": "6363813edf397afd7ba55781570ef57ab748d250125e004843326cd2cda001a8"
+ },
+ {
+  "url": "https://techblog.woowahan.com/2684/",
+  "date": "2020-06-26",
+  "domain": "it",
+  "split": "tune",
+  "chars": 23733,
+  "id": "05",
+  "sha256": "7a97d7f603ea0e9e087c7c545dc9ee989d04d21e39aa8437df89d6ba752140b0"
+ },
+ {
+  "url": "https://techblog.woowahan.com/2678/",
+  "date": "2020-05-13",
+  "domain": "it",
+  "split": "heldout",
+  "chars": 9141,
+  "id": "06",
+  "sha256": "7552a8689febedd7c3ff90406da6b80abebf1095bf6db7d1b52d4e7ef83c93b9"
+ },
+ {
+  "url": "https://techblog.woowahan.com/2663/",
+  "date": "2020-02-06",
+  "domain": "it",
+  "split": "tune",
+  "chars": 10505,
+  "id": "07",
+  "sha256": "376e8b4e0c7e0cf1d98f2d47121b7f50ba2bf327685ca9562236bdfa4017f1d1"
+ },
+ {
+  "url": "https://techblog.woowahan.com/8942/",
+  "date": "2022-08-18",
+  "domain": "it",
+  "split": "tune",
+  "chars": 15273,
+  "id": "08",
+  "sha256": "7ee275065bb81e57ba2b222aec0686918858e7756a998cb20f0dbd985d1dd911"
+ },
+ {
+  "url": "https://techblog.woowahan.com/8311/",
+  "date": "2022-07-06",
+  "domain": "it",
+  "split": "heldout",
+  "chars": 15146,
+  "id": "09",
+  "sha256": "272ccdd4046ef105e37ce130c7c9a3065f88f37541ca13c471265868ca192b56"
+ },
+ {
+  "url": "https://techblog.woowahan.com/7976/",
+  "date": "2022-04-13",
+  "domain": "it",
+  "split": "tune",
+  "chars": 10245,
+  "id": "10",
+  "sha256": "36511266d84e3bbbae92d570c8f09bbc94ded73debe5e9e8a9e6a6f1b7634832"
+ },
+ {
+  "url": "https://techblog.woowahan.com/6339/",
+  "date": "2021-11-12",
+  "domain": "it",
+  "split": "tune",
+  "chars": 12764,
+  "id": "11",
+  "sha256": "ff6ffa6b5b5690dd70ac8ee76ce913072fe398cd4c65f6cc9dd054d5298ef17d"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/0473330",
+  "date": "2021-08-03",
+  "domain": "it",
+  "split": "heldout",
+  "chars": 15582,
+  "id": "12",
+  "sha256": "f5b4e65ac254cdb817ff95207c2693670bb6f2e4b72d4426d2b364b71b893ce8"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/0974525",
+  "date": "2021-04-07",
+  "domain": "it",
+  "split": "tune",
+  "chars": 23363,
+  "id": "13",
+  "sha256": "4e3134c99ec85968f32c30a14f467d183cd63fd761e6d1c21cd39bf5eb52f1ec"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/5663184",
+  "date": "2020-04-25",
+  "domain": "it",
+  "split": "tune",
+  "chars": 17273,
+  "id": "14",
+  "sha256": "e2211811386772bedd357f87875afec6740afdac1badef575b029558cb7ce5f1"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/7553804",
+  "date": "2022-04-18",
+  "domain": "it",
+  "split": "heldout",
+  "chars": 17349,
+  "id": "15",
+  "sha256": "bef7954547d59553c0877505c39110785d0241ab347c370a601c1efe561ca127"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/9222129",
+  "date": "2021-06-11",
+  "domain": "it",
+  "split": "tune",
+  "chars": 11441,
+  "id": "16",
+  "sha256": "312c247121fc4977c571360e01a6a3127862a4ea4ac87b1077dfbf2eeb9e3b1c"
+ },
+ {
+  "url": "https://techblog.woowahan.com/8240/",
+  "date": "2022-07-04",
+  "domain": "data",
+  "split": "tune",
+  "chars": 4507,
+  "id": "17",
+  "sha256": "5209c86d7179e7e3878e86c11cea5c146517f980f397db2bf4725a2b7cdd15e5"
+ },
+ {
+  "url": "https://techblog.woowahan.com/7425/",
+  "date": "2022-03-31",
+  "domain": "data",
+  "split": "heldout",
+  "chars": 11048,
+  "id": "18",
+  "sha256": "9bb41c8666ab61cc00e5796d0abb5df886f43501cd7e1505de26e26d506200c1"
+ },
+ {
+  "url": "https://techblog.woowahan.com/2718/",
+  "date": "2021-03-02",
+  "domain": "data",
+  "split": "tune",
+  "chars": 12649,
+  "id": "19",
+  "sha256": "bb54564acaab59d2228e5f7941ff2c1100bb61e503d90c3bc6e7c0e956208361"
+ },
+ {
+  "url": "https://techblog.woowahan.com/2686/",
+  "date": "2020-07-01",
+  "domain": "data",
+  "split": "tune",
+  "chars": 7243,
+  "id": "20",
+  "sha256": "68433b364429e995bf33e1e196b7909c7832e7cbf47e7efc898f408f23606efb"
+ },
+ {
+  "url": "https://techblog.woowahan.com/2582/",
+  "date": "2018-08-01",
+  "domain": "data",
+  "split": "heldout",
+  "chars": 7933,
+  "id": "21",
+  "sha256": "325e694418f5ff557a737e2c62d49ab8ee054168495c467a170b5aba3b286c6c"
+ },
+ {
+  "url": "https://techblog.woowahan.com/2536/",
+  "date": "2017-07-30",
+  "domain": "data",
+  "split": "tune",
+  "chars": 4805,
+  "id": "22",
+  "sha256": "9f948328ee4f3464edddcd6111428292e9fb13ee81b742b598c405b97b078ca6"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/0065813",
+  "date": "2019-02-27",
+  "domain": "data",
+  "split": "tune",
+  "chars": 8107,
+  "id": "23",
+  "sha256": "f67391c2671d985fc99fcbbea790534509f89cbaec7a0614032bfa4247fb93ea"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/1179024",
+  "date": "2019-08-06",
+  "domain": "data",
+  "split": "heldout",
+  "chars": 6907,
+  "id": "24",
+  "sha256": "45b39eb4c8d8a9ab07c259e6445fa9faebf9ad699026029975e6b5ecda86c4c1"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/1264836",
+  "date": "2019-05-02",
+  "domain": "data",
+  "split": "tune",
+  "chars": 35962,
+  "id": "25",
+  "sha256": "7b70855054568a102ef82dfd7368de493a6ac50e5156132ebcac83366fda4017"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/3585246",
+  "date": "2018-04-30",
+  "domain": "data",
+  "split": "tune",
+  "chars": 9336,
+  "id": "26",
+  "sha256": "e4da9254ac2e16026e2d2a1a3f32847f52a03bc4ee0456d33aaab9c4992b24e4"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/3773258",
+  "date": "2021-01-21",
+  "domain": "data",
+  "split": "heldout",
+  "chars": 28640,
+  "id": "27",
+  "sha256": "57586d68ce6f0ab2c6a4113fc917f93de0138a33d2344e8ab3cbfb5d63ea6e86"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/3863967",
+  "date": "2022-05-27",
+  "domain": "data",
+  "split": "tune",
+  "chars": 11624,
+  "id": "28",
+  "sha256": "d2ded9ee621cb2a8fde7f2c349fd01cae5bc85e71debe200cc6c090b2ff662ba"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/7753273",
+  "date": "2020-07-17",
+  "domain": "data",
+  "split": "tune",
+  "chars": 13598,
+  "id": "29",
+  "sha256": "c304ab38f7c93d7fad378c65bfee32513b61c46bb0398d8b04d0fa22c04000a0"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/8446520",
+  "date": "2021-08-06",
+  "domain": "data",
+  "split": "heldout",
+  "chars": 7826,
+  "id": "30",
+  "sha256": "e341c81bf5d543a7c42823c2acc5a1e7527befb49a4f8583de47bc4cceb6d5ca"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/9099561",
+  "date": "2018-03-22",
+  "domain": "data",
+  "split": "tune",
+  "chars": 38612,
+  "id": "31",
+  "sha256": "47bbc585db5c990796f4cabcbc62702f4304592e97d0c4eab8822be5f5c508db"
+ },
+ {
+  "url": "https://d2.naver.com/helloworld/9878588",
+  "date": "2018-11-17",
+  "domain": "data",
+  "split": "tune",
+  "chars": 7431,
+  "id": "32",
+  "sha256": "5ee0b66033f3fa11c42fd6beb497729f2061c5fa9b52c54aca97ff0dfdf335dc"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1057/",
+  "date": "2021-09-29",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 6323,
+  "id": "01",
+  "sha256": "2cce34bfe5210e7b4d600467de115ed4010758098487d69db409bfab646eae9e"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1068/",
+  "date": "2021-10-05",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 4159,
+  "id": "02",
+  "sha256": "201f8f4d3fc07f09c1133d7dfb60f499bfdff03a9e2954dfafb265e87e20fb73"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1098/",
+  "date": "2021-10-20",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 5422,
+  "id": "03",
+  "sha256": "23787b31adbc62174038618ae92584e8a4bbe7c049d9ff79862b13e4c124e359"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1115/",
+  "date": "2021-10-27",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 6309,
+  "id": "04",
+  "sha256": "e3cf302def73090db4eeb149b7c73708fd64cb76afa688737733a366330b7ab9"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1218/",
+  "date": "2021-12-14",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 4384,
+  "id": "05",
+  "sha256": "0ef9a84b4e4065ae07688d0583412586db5227d025fff74970d965f88ed9f77b"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1293/",
+  "date": "2022-01-21",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 6384,
+  "id": "06",
+  "sha256": "4b72fc84ec9072aeaa214fdc5dfe240cf5084dde6f0893f60159a7f301fb81a8"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1412/",
+  "date": "2022-04-05",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 5042,
+  "id": "07",
+  "sha256": "611fa5f00f77c655d3c916d2866e37e2f34304c22bbf19b1b6fe6191604a18d0"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1437/",
+  "date": "2022-04-18",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 5441,
+  "id": "08",
+  "sha256": "77b872ac4995964a2fb96a326f92668c912bdb6367be8611e06f8847c0e45334"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1348/",
+  "date": "2022-02-25",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 4801,
+  "id": "09",
+  "sha256": "3c9248114f95f06fc6d71a4b0d679f4e0ffe87b6a12c408a5c99d9e87b335b69"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1471/",
+  "date": "2022-05-09",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 5233,
+  "id": "10",
+  "sha256": "cab98e4822e380306202be5b15141e06717d2a773b656f1cc482a1ca946bfb8c"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1087/",
+  "date": "2021-10-15",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 5510,
+  "id": "11",
+  "sha256": "6e5ce50ffd0e3ba6a24209d1fbe1cf8eebfa29c2748a2b6c30c17bd89146c26f"
+ },
+ {
+  "url": "https://yozm.wishket.com/magazine/detail/1312/",
+  "date": "2022-02-04",
+  "domain": "business",
+  "split": "heldout2",
+  "chars": 5646,
+  "id": "12",
+  "sha256": "877f79e33674eabd71e48da468f05724401ad7f378a46a3b42b7f94b3165289a"
+ },
+ {
+  "url": "https://hyperconnect.github.io/2019/07/16/survival-analysis-part1.html",
+  "date": "2019-07-16",
+  "domain": "data",
+  "split": "heldout2",
+  "chars": 7358,
+  "id": "01",
+  "sha256": "0d0cc2326caef5c76727d219bd37d6e07122ce0caf1a1896e7f06361ecae36ab"
+ },
+ {
+  "url": "https://hyperconnect.github.io/2019/08/22/survival-analysis-part2.html",
+  "date": "2019-08-22",
+  "domain": "data",
+  "split": "heldout2",
+  "chars": 12259,
+  "id": "02",
+  "sha256": "c944aa2aed58943f9ffc32ea1f00780897e1448de36a234c8a1903ef338a2f91"
+ },
+ {
+  "url": "https://hyperconnect.github.io/2019/10/03/survival-analysis-part3.html",
+  "date": "2019-10-03",
+  "domain": "data",
+  "split": "heldout2",
+  "chars": 8742,
+  "id": "03",
+  "sha256": "6224814f92cd07a44ee3741c615814fa8627ff63fe75e5def841322512243bd6"
+ },
+ {
+  "url": "https://hyperconnect.github.io/2020/03/09/prophet-package.html",
+  "date": "2020-03-09",
+  "domain": "data",
+  "split": "heldout2",
+  "chars": 8986,
+  "id": "04",
+  "sha256": "f2e3091047e3c048c6d3b47483df9700bcc71e81b5085e069f24222d6e255be9"
+ },
+ {
+  "url": "https://hyperconnect.github.io/2020/08/26/azar-ab-test.html",
+  "date": "2020-08-26",
+  "domain": "data",
+  "split": "heldout2",
+  "chars": 10915,
+  "id": "05",
+  "sha256": "10e39480481af330eda21f09ce721818a1b7b586c258d8d025039070d55ab259"
+ },
+ {
+  "url": "https://hyperconnect.github.io/2021/02/26/auto-stats-test.html",
+  "date": "2021-02-26",
+  "domain": "data",
+  "split": "heldout2",
+  "chars": 5591,
+  "id": "06",
+  "sha256": "4e02a2ba4cda9d01eba35fd2d80e77d3064a59c2b35b512ed33dad1676d588bc"
+ },
+ {
+  "url": "https://hyperconnect.github.io/2021/06/07/regression-discontinuity-in-time.html",
+  "date": "2021-06-07",
+  "domain": "data",
+  "split": "heldout2",
+  "chars": 6851,
+  "id": "07",
+  "sha256": "f3a2b5dfadb94a6ca062a7ee77e5ec32dcf5569b672b4505c2528c3dbb457206"
+ },
+ {
+  "url": "https://hyperconnect.github.io/2020/11/12/bigquery-optimization.html",
+  "date": "2020-11-12",
+  "domain": "data",
+  "split": "heldout2",
+  "chars": 8817,
+  "id": "08",
+  "sha256": "aafa72b147c92158c090cbab6f97f520ef3b8d2d2ef835edda278cf7d405e356"
+ },
+ {
+  "url": "https://hyperconnect.github.io/2022/07/11/data-stores-for-ml-apps.html",
+  "date": "2022-07-11",
+  "domain": "data",
+  "split": "heldout2",
+  "chars": 19115,
+  "id": "09",
+  "sha256": "3c31f275ddc51b86301c217ead7004c491c04f9ee17a50b6f37f6015250d2769"
+ }
+]

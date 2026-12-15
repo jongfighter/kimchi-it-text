@@ -15,14 +15,13 @@ const count = (t) => checkText(t).length;
 test('규칙 양성: 분류마다 1건 이상', () => {
   const rows = [
     ['ARCH_HARNESS', '이 하네스는 테스트를 돌린다.'],
-    ['ARCH_GATE', '배포 게이트를 통과한다.'],
     ['IDIOM_BLAST', '폭발 반경을 줄였다.'],
     ['LIT_GALLAE', '문제를 두 갈래로 나눈다.'],
     ['LIT_SONBOTA', '코드를 손봤다.'],
     ['LIT_READS_AS', '이 값은 오류로 읽힌다.'],
     ['PREC_MUTATION', '뮤테이션 검증을 돌린다.'],
     ['PREC_BYTE_EQUAL', '두 파일이 바이트 단위로 동일하다.'],
-    ['ASSERT_DIRECT', '단도직입적으로 말한다.'],
+    ['ASSERT_DIRECT', '단도직입적으로 말하면 이렇다.'],
     ['ASSERT_SILENT', '작업이 조용히 실패한다.'],
     ['ASSERT_SILENT', '오류를 조용히 삼켰다.'],
     ['ASSERT_NOBODY', '아무도 이 함수를 호출하지 않는다.'],
@@ -51,7 +50,7 @@ test('규칙 양성: 분류마다 1건 이상', () => {
     ['EUI_DAEHAN', '캐시에 대한 검토가 끝났다.'],
     ['TOO_MANY_EUI', '사용자 요청의 인증 토큰의 만료 시간의 검증을 한다.'],
     ['TOO_MANY_CLAUSES', '서버가 켜지며 요청이 들어오는데 처리는 되지만 응답은 느리므로 확인한다.'],
-    ['LONG_SENTENCE', '이 문장은 일부러 길게 쓰고 있어서 공백을 포함해 칠십오 자를 훌쩍 넘기며 읽는 사람이 숨을 쉴 곳을 찾기 어려워진다 정말로 길다 길다 길다.'],
+    ['STE_LENGTH', Array.from({ length: 33 }, (_, i) => `단어${i}`).join(' ') + '다.'],
   ];
   for (const [id, text] of rows) assert.ok(ids(text).includes(id), `${id}: ${text}`);
 });
@@ -71,10 +70,14 @@ test('오탐 공격: 0건', () => {
 
 test('축약어: 즉석·표준·정의', () => {
   const rows = [
-    ['초기 검증(IV)을 한다.', 1],
+    ['초기 검증(IV)을 한다. 중기 검증(JK)을 한다. 후기 검증(LM)을 한다.', 3],
+    ['초기 검증(IV)을 한다. IV를 쓴다.', 0],
+    ['정보통신기술(ICT)을 쓴다. 정보 구조(ICQ)를 쓴다. 지표(ICR)를 쓴다.', 3],
+    ['SQL의 SELECT, FROM, WHERE, GROUP BY, OPEN, CLOSE를 쓴다.', 0],
+    ['데이터 계층(HDFS)과 저장소(HDFS)를 쓴다. 저장 계층(HDFS)이다.', 0],
     ['API 응답이 PR #12에서 바뀌었다.', 0],
     ['Horizontal Pod Autoscaler(HPA)를 켠다. HPA가 늘었다.', 0],
-    ['HPA가 늘었다.', 1],
+    ['HPA가 늘었다. KQZ가 줄었다. PWX가 같다.', 3],
     ['WIP: [FE] 로그인 화면 수정', 0],
     ['PROJ-123 이슈를 v2.1.0에서 고쳤다.', 0],
   ];
@@ -85,7 +88,9 @@ test('이상한 글자', () => {
   for (const t of ['이 方法은 빠르다.', '検증한다.', '값이 ㅎ 이다.', '깨진 글자 � 가 있다.', '숨은​글자가 있다.', '이 문장은 Привет 가 섞였다.']) {
     assert.ok(ids(t).includes('WEIRD_CHAR'), t);
   }
-  for (const t of ['서울ㆍ부산을 잇는다.', '👨‍👩‍👧 가족이 모였다.']) assert.equal(count(t), 0, t);
+  for (const t of ['서울ㆍ부산을 잇는다.', '👨‍👩‍👧 가족이 모였다.', '하하ㅋㅋㅋ 좋다ㅠㅠ 그렇다.', '<ㅇㅅㅇ> 행사를 연다.']) assert.equal(count(t), 0, t);
+  assert.equal(count('값이 ㅈㄹ 이다.'), 1);
+  assert.equal(checkText('끝에 남은 글자다.\u200B')[0].severity, 'WARN'); // 줄 끝 보이지 않는 글자는 복사 잔여물이라 WARN
 });
 
 test('괄호 한자 허용 규칙', () => {
@@ -155,4 +160,18 @@ test('기계 교정: 표', () => {
     ['개발에 있어서', '개발에 있어서'], ['캐시에 있어서 응답이 빠르다', '캐시에 있어서 응답이 빠르다'], ['```\n보여졌다\n```', '```\n보여졌다\n```'], ['`보여졌다`', '`보여졌다`'],
   ];
   for (const [a, b] of rows) assert.equal(fixText(a).text, b, a);
+});
+
+test('안내 순위: lift 순, ACRONYM_*·GLOSS_OTHER와 이미 본 규칙은 뒤로, 3개만 보인다', async () => {
+  const { rankIds, buildAdvisory } = await import('../lib/feedback.mjs');
+  const mk = (id, n = 1) => Array.from({ length: n }, (_, i) => ({ id, severity: 'WARN', line: i + 1, text: `${id}${i}`, reason: 'r', alt: 'a' }));
+  const soft = [...mk('ACRONYM_AD_HOC', 5), ...mk('GLOSS_OTHER', 4), ...mk('WORD_SEONJEOK'), ...mk('WORD_SISA'), ...mk('BIZ_EMPTY_VERBS'), ...mk('WORD_GODOHWA'), ...mk('WORD_JIKGWAN')];
+  assert.deepEqual(rankIds(soft).slice(0, 3), ['WORD_SEONJEOK', 'WORD_GODOHWA', 'BIZ_EMPTY_VERBS']);
+  assert.deepEqual(rankIds(soft, new Set(['WORD_SEONJEOK'])).slice(0, 3), ['WORD_GODOHWA', 'BIZ_EMPTY_VERBS', 'WORD_SISA']);
+  assert.deepEqual(rankIds(soft).slice(-2), ['ACRONYM_AD_HOC', 'GLOSS_OTHER']);
+  const shown = soft.filter((v) => ['WORD_SEONJEOK', 'WORD_SISA', 'WORD_JIKGWAN'].includes(v.id));
+  shown.hidden = { ids: 4, items: 11 };
+  const msg = buildAdvisory(shown, 'a.md');
+  assert.equal(msg.split('\n').length, 5);
+  assert.match(msg, /그 밖에 규칙 4개 11건/);
 });

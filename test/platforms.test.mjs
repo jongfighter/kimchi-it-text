@@ -89,7 +89,7 @@ test('반복 차단: 같은 위반 2회째 안내가 보고하고 멈춰라로 �
 
 test('인코딩: 200KB 한글 stdin을 1바이트 어긋난 청크로 보내도 오탐 0건', async () => {
   const f = path.join(tmp, 'big.md');
-  const content = '서버가 요청을 받으면 결과를 돌려준다. '.repeat(6000);
+  const content = '서버가 요청을 받으면 결과를 돌려준다. 짧다. 응답은 로그에 남고 운영자가 나중에 확인한다. '.repeat(3000);
   const buf = Buffer.from(JSON.stringify(withContent(fx('claude-post-write.json'), f, content)), 'utf8');
   const child = spawn('node', [path.join(root, 'hooks/run.mjs'), 'claude'], { env });
   let err = '';
@@ -108,4 +108,23 @@ test('사실 보존 hook: Edit로 사라진 사실을 알린다', () => {
   const r = run(p, 'claude');
   assert.equal(r.code, 2);
   assert.ok(r.err.includes('사라진 사실') && r.err.includes('2,000건'));
+});
+
+test('WARN 안내: 차단 없이 additionalContext, 같은 문구는 한 번만, 승인 결정 필드 없음', () => {
+  const f = path.join(tmp, 'adv.md');
+  const p = withContent(fx('claude-post-write.json'), f, '맥락을 본다.\n');
+  const a = run(p, 'claude');
+  const j = JSON.parse(a.out);
+  assert.equal(a.code, 0);
+  assert.deepEqual(Object.keys(j), ['hookSpecificOutput']);
+  assert.deepEqual(Object.keys(j.hookSpecificOutput), ['hookEventName', 'additionalContext']);
+  assert.ok(j.hookSpecificOutput.additionalContext.length <= 500);
+  assert.deepEqual([run(p, 'claude').out, run(p, 'codex').out], ['', '']);
+});
+
+test('ERROR와 WARN이 함께 있으면 차단 메시지에 참고 절이 붙는다', () => {
+  const f = path.join(tmp, 'mix.md');
+  const r = run(withContent(fx('claude-post-write.json'), f, '이 하네스는 쓴다. 맥락을 본다.\n'), 'claude');
+  assert.equal(r.code, 2);
+  assert.ok(r.err.includes('참고(차단 아님)') && r.err.includes('WORD_MAEKRAK'));
 });
