@@ -1,0 +1,11 @@
+{
+  "kimchi-text": {
+    "PreToolUse": [
+      { "matcher": "run_command", "hooks": [ { "type": "command", "command": "node ./hooks/run.mjs agy pre", "timeout": 10 } ] },
+      { "matcher": "call_mcp_tool|mcp_.*", "hooks": [ { "type": "command", "command": "node ./hooks/run.mjs agy pre", "timeout": 10 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "edit_file|write_file", "hooks": [ { "type": "command", "command": "node ./hooks/run.mjs agy post", "timeout": 10 } ] }
+    ]
+  }
+}

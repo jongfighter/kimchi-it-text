@@ -1,0 +1,12 @@
+{
+  "name": "kimchi-text",
+  "interface": { "displayName": "kimchi-text" },
+  "plugins": [
+    {
+      "name": "kimchi-text",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

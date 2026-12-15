@@ -1,0 +1,11 @@
+{
+  "name": "kimchi-text",
+  "version": "0.0.1",
+  "description": "Korean AI-text proofreading hooks for Claude Code, Codex CLI and Antigravity CLI",
+  "type": "module",
+  "license": "MIT",
+  "author": "jongfighter",
+  "repository": { "type": "git", "url": "https://github.com/jongfighter/kimchi-text" },
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/" }
+}

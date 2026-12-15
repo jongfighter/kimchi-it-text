@@ -1,0 +1,12 @@
+{
+  "session_id": "sess-test",
+  "cwd": "C:\\work",
+  "tool_use_id": "call_test",
+  "_note": "UNVERIFIED shape: codex could not be run (usage limit); modeled on Claude-style payload",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "apply_patch",
+  "tool_input": {
+    "command": "*** Begin Patch\n*** Update File: docs/a.md\n@@\n-둘째 문장입니다.\n+바뀐 문장입니다.\n*** End Patch\n"
+  },
+  "tool_response": "Success"
+}

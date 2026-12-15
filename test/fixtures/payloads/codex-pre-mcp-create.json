@@ -1,0 +1,19 @@
+{
+  "session_id": "sess-test",
+  "cwd": "C:\\work",
+  "tool_use_id": "call_test",
+  "_note": "UNVERIFIED shape: codex could not be run (usage limit); modeled on Claude-style payload",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "mcp__notion__notion-create-pages",
+  "tool_input": {
+    "parent": {
+      "page_id": "x"
+    },
+    "pages": [
+      {
+        "title": "제목",
+        "content": "본문입니다."
+      }
+    ]
+  }
+}

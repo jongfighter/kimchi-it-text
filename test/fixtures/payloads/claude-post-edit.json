@@ -1,0 +1,35 @@
+{
+  "session_id": "sess-test",
+  "transcript_path": "/work/transcript.jsonl",
+  "cwd": "C:\\work",
+  "permission_mode": "acceptEdits",
+  "tool_use_id": "toolu_test",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "C:\\work\\docs\\a.md",
+    "old_string": "둘째 문장입니다.",
+    "new_string": "바뀐 문장입니다.",
+    "replace_all": false
+  },
+  "tool_response": {
+    "filePath": "C:\\work\\docs\\a.md",
+    "oldString": "둘째 문장입니다.",
+    "newString": "바뀐 문장입니다.",
+    "originalFile": "첫 문장입니다. 둘째 문장입니다.\n",
+    "structuredPatch": [
+      {
+        "oldStart": 1,
+        "oldLines": 1,
+        "newStart": 1,
+        "newLines": 1,
+        "lines": [
+          "-첫 문장입니다. 둘째 문장입니다.",
+          "+첫 문장입니다. 바뀐 문장입니다."
+        ]
+      }
+    ],
+    "userModified": false,
+    "replaceAll": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "conversationId": "sess-test",
+  "rootConversationId": "sess-test",
+  "cwd": "C:\\work",
+  "workspacePaths": [
+    "C:\\work"
+  ],
+  "transcriptPath": "/work/transcript.jsonl",
+  "artifactDirectoryPath": "/work/brain",
+  "modelName": "model-test",
+  "lastUserInput": "prompt",
+  "stepIdx": 9,
+  "hookEventName": "PostToolUse",
+  "error": "",
+  "result": "Made 1 replacement in C:\\work\\docs\\a.md starting at line 1 (+1/-1 lines).",
+  "toolCall": {
+    "id": "call_test",
+    "name": "edit_file",
+    "args": {
+      "Path": "C:\\work\\docs\\a.md",
+      "Target": "둘째 문장입니다.",
+      "Replacement": "바뀐 문장입니다."
+    }
+  }
+}

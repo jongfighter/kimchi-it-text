@@ -1,0 +1,13 @@
+{
+  "session_id": "sess-test",
+  "transcript_path": "/work/transcript.jsonl",
+  "cwd": "C:\\work",
+  "permission_mode": "acceptEdits",
+  "tool_use_id": "toolu_test",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "PowerShell",
+  "tool_input": {
+    "command": "git commit -m \"문서 수정\"",
+    "description": "commit"
+  }
+}

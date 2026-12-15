@@ -1,0 +1,25 @@
+{
+  "conversationId": "sess-test",
+  "rootConversationId": "sess-test",
+  "cwd": "C:\\work",
+  "workspacePaths": [
+    "C:\\work"
+  ],
+  "transcriptPath": "/work/transcript.jsonl",
+  "artifactDirectoryPath": "/work/brain",
+  "modelName": "model-test",
+  "lastUserInput": "prompt",
+  "stepIdx": 9,
+  "hookEventName": "PostToolUse",
+  "error": "",
+  "result": "Created file.",
+  "toolCall": {
+    "id": "call_test",
+    "name": "write_file",
+    "args": {
+      "Path": "C:\\work\\docs\\a.md",
+      "Content": "추가 줄\n",
+      "Append": true
+    }
+  }
+}

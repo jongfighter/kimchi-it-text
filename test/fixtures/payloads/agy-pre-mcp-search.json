@@ -1,0 +1,25 @@
+{
+  "conversationId": "sess-test",
+  "rootConversationId": "sess-test",
+  "cwd": "C:\\work",
+  "workspacePaths": [
+    "C:\\work"
+  ],
+  "transcriptPath": "/work/transcript.jsonl",
+  "artifactDirectoryPath": "/work/brain",
+  "modelName": "model-test",
+  "lastUserInput": "prompt",
+  "stepIdx": 9,
+  "hookEventName": "PreToolUse",
+  "toolCall": {
+    "id": "call_test",
+    "name": "call_mcp_tool",
+    "args": {
+      "ServerName": "notion",
+      "ToolName": "notion-search",
+      "Arguments": {
+        "query": "검색어"
+      }
+    }
+  }
+}

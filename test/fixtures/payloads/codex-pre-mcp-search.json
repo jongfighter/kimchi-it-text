@@ -1,0 +1,11 @@
+{
+  "session_id": "sess-test",
+  "cwd": "C:\\work",
+  "tool_use_id": "call_test",
+  "_note": "UNVERIFIED shape: codex could not be run (usage limit); modeled on Claude-style payload",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "mcp__notion__notion-search",
+  "tool_input": {
+    "query": "검색어"
+  }
+}

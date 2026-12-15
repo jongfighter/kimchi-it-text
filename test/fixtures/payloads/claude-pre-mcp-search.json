@@ -1,0 +1,16 @@
+{
+  "session_id": "sess-test",
+  "transcript_path": "/work/transcript.jsonl",
+  "cwd": "C:\\work",
+  "permission_mode": "acceptEdits",
+  "tool_use_id": "toolu_test",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "mcp__notion__notion-search",
+  "tool_input": {
+    "query": "검색어"
+  },
+  "mcp_server": {
+    "name": "notion",
+    "source": "dynamic"
+  }
+}

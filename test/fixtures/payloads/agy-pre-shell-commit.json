@@ -1,0 +1,23 @@
+{
+  "conversationId": "sess-test",
+  "rootConversationId": "sess-test",
+  "cwd": "C:\\work",
+  "workspacePaths": [
+    "C:\\work"
+  ],
+  "transcriptPath": "/work/transcript.jsonl",
+  "artifactDirectoryPath": "/work/brain",
+  "modelName": "model-test",
+  "lastUserInput": "prompt",
+  "stepIdx": 9,
+  "hookEventName": "PreToolUse",
+  "toolCall": {
+    "id": "call_test",
+    "name": "run_command",
+    "args": {
+      "CommandLine": "git commit -m \"문서 수정\"",
+      "WaitMsBeforeAsync": 5000,
+      "toolSummary": "commit"
+    }
+  }
+}

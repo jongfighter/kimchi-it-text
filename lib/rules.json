@@ -1,0 +1,411 @@
+{
+ "boundary": "(?<![가-힣A-Za-z])",
+ "rules": [
+  {
+   "id": "ARCH_LOAD",
+   "category": "건축·구조 은유",
+   "pattern": "하중을\\s*(?:지탱|받)",
+   "scope": "word",
+   "reason": "건축 은유를 쓰지 않고 실제 역할을 직접 서술한다",
+   "alt": "떠받치는, 핵심 역할을 하는"
+  },
+  {
+   "id": "ARCH_NAERYEOK",
+   "category": "건축·구조 은유",
+   "pattern": "내력",
+   "scope": "word",
+   "reason": "건축 은유를 쓰지 않는다",
+   "alt": "버티는 힘, 핵심"
+  },
+  {
+   "id": "ARCH_SEAM",
+   "category": "건축·구조 은유",
+   "pattern": "이음새",
+   "scope": "word",
+   "reason": "건축 은유를 쓰지 않는다",
+   "alt": "연결 부분, 접점"
+  },
+  {
+   "id": "ARCH_SPINE",
+   "category": "건축·구조 은유",
+   "pattern": "척추",
+   "scope": "word",
+   "reason": "신체·건축 은유를 쓰지 않는다",
+   "alt": "중심 구조, 핵심 흐름"
+  },
+  {
+   "id": "ARCH_SUBSTRATE",
+   "category": "건축·구조 은유",
+   "pattern": "기판",
+   "scope": "word",
+   "reason": "은유로 쓴 기반 표현을 쓰지 않는다",
+   "alt": "기반, 바탕"
+  },
+  {
+   "id": "ARCH_BASE_LAYER",
+   "category": "건축·구조 은유",
+   "pattern": "기저층",
+   "scope": "word",
+   "reason": "은유로 쓴 기반 표현을 쓰지 않는다",
+   "alt": "가장 아래 계층, 기반 계층"
+  },
+  {
+   "id": "ARCH_GATE_WORD",
+   "category": "건축·구조 은유",
+   "pattern": "관문",
+   "scope": "word",
+   "reason": "은유로 쓴 통과 지점 표현을 쓰지 않는다",
+   "alt": "검사 단계, 통과 조건"
+  },
+  {
+   "id": "ARCH_GATE",
+   "category": "건축·구조 은유",
+   "pattern": "게이트(?!웨이|키퍼)",
+   "scope": "word",
+   "reason": "은유로 쓴 통과 지점 표현을 쓰지 않는다",
+   "alt": "검사 단계, 통과 조건"
+  },
+  {
+   "id": "ARCH_HARNESS",
+   "category": "건축·구조 은유",
+   "pattern": "하네스",
+   "scope": "word",
+   "reason": "번역투 은유를 쓰지 않고 실제 역할을 직접 서술한다",
+   "alt": "실행 환경, 테스트 틀, 실행 도구"
+  },
+  {
+   "id": "IDIOM_GUARDRAIL",
+   "category": "안전·관용구",
+   "pattern": "가드레일",
+   "scope": "word",
+   "reason": "직역한 관용구를 쓰지 않는다",
+   "alt": "제한 규칙, 안전 장치"
+  },
+  {
+   "id": "IDIOM_BLAST",
+   "category": "안전·관용구",
+   "pattern": "폭발\\s*반경",
+   "scope": "word",
+   "reason": "직역한 관용구를 쓰지 않는다",
+   "alt": "영향 범위"
+  },
+  {
+   "id": "IDIOM_BELT",
+   "category": "안전·관용구",
+   "pattern": "벨트와\\s*멜빵",
+   "scope": "word",
+   "reason": "직역한 관용구를 쓰지 않는다",
+   "alt": "이중 안전 장치"
+  },
+  {
+   "id": "IDIOM_FOOTGUN",
+   "category": "안전·관용구",
+   "pattern": "(?:발\\s*총|풋\\s*건)",
+   "scope": "word",
+   "reason": "직역한 관용구를 쓰지 않는다",
+   "alt": "실수하기 쉬운 기능"
+  },
+  {
+   "id": "IDIOM_SMOKING",
+   "category": "안전·관용구",
+   "pattern": "스모킹\\s*건",
+   "scope": "word",
+   "reason": "직역한 관용구를 쓰지 않는다",
+   "alt": "결정적 증거"
+  },
+  {
+   "id": "IDIOM_YAK",
+   "category": "안전·관용구",
+   "pattern": "야크\\s*(?:털\\s*깎기|셰이빙)",
+   "scope": "word",
+   "reason": "직역한 관용구를 쓰지 않는다",
+   "alt": "본 작업 전에 하는 잡다한 준비"
+  },
+  {
+   "id": "LIT_GALLAE",
+   "category": "직역·고유어 편향",
+   "pattern": "(?:두|세|여러)\\s*갈래",
+   "scope": "word",
+   "reason": "고유어 직역 표현을 쓰지 않는다",
+   "alt": "두 가지, 세 가지, 여러 가지"
+  },
+  {
+   "id": "LIT_LONG_ARM",
+   "category": "직역·고유어 편향",
+   "pattern": "긴\\s*팔",
+   "scope": "word",
+   "reason": "직역한 표현을 쓰지 않는다",
+   "alt": "넓은 영향력"
+  },
+  {
+   "id": "LIT_NUM_ABSTRACT",
+   "category": "직역·고유어 편향",
+   "pattern": "(?:한|두|세|네|다섯|여섯|여러|몇)\\s*(?:축|지식|기둥|층위|레버|렌즈|갈래)(?![가-힣]*(?:서방))",
+   "scope": "word",
+   "reason": "수관형사에 추상명사를 붙인 직역투를 쓰지 않는다",
+   "alt": "두 가지 기준, 두 가지 관점, 두 계층"
+  },
+  {
+   "id": "LIT_SONBOTA",
+   "category": "직역·고유어 편향",
+   "pattern": "손(?:보다|봤|본|볼|봐|보고|보면|보는|보며|보니|보자)",
+   "scope": "word",
+   "reason": "고유어 직역 표현을 쓰지 않는다",
+   "alt": "고치다, 수정하다"
+  },
+  {
+   "id": "LIT_READS_AS",
+   "category": "직역·고유어 편향",
+   "pattern": "(?:으로|로)\\s*읽(?:힌다|혀|힙니다|혔다)",
+   "scope": "word",
+   "reason": "번역투 피동을 쓰지 않는다",
+   "alt": "~로 보인다, ~를 뜻한다",
+   "noBoundary": true
+  },
+  {
+   "id": "LIT_BIROSO",
+   "category": "직역·고유어 편향",
+   "pattern": "비로소",
+   "scope": "word",
+   "reason": "문어체 부사를 쓰지 않는다",
+   "alt": "그제야, 그때부터"
+  },
+  {
+   "id": "LIT_DOPYO",
+   "category": "직역·고유어 편향",
+   "pattern": "도표",
+   "scope": "word",
+   "reason": "문어체 낱말을 쓰지 않는다",
+   "alt": "표, 그림"
+  },
+  {
+   "id": "PREC_MUTATION",
+   "category": "과잉 정밀",
+   "pattern": "뮤테이션\\s*(?:검증|테스트)",
+   "scope": "word",
+   "reason": "과잉 정밀한 외래어를 쓰지 않는다",
+   "alt": "변이 검사, 코드를 일부러 바꿔 보는 검사"
+  },
+  {
+   "id": "PREC_BYTE_EQUAL",
+   "category": "과잉 정밀",
+   "pattern": "바이트\\s*단위(?:로)?\\s*동일",
+   "scope": "word",
+   "reason": "과잉 정밀한 표현을 쓰지 않는다",
+   "alt": "완전히 같다, 내용이 같다"
+  },
+  {
+   "id": "PREC_REDERIVE",
+   "category": "과잉 정밀",
+   "pattern": "재도출",
+   "scope": "word",
+   "reason": "과잉 정밀한 표현을 쓰지 않는다",
+   "alt": "다시 계산, 다시 만듦"
+  },
+  {
+   "id": "PREC_ASYMMETRY",
+   "category": "과잉 정밀",
+   "pattern": "비대칭",
+   "scope": "word",
+   "reason": "과잉 정밀한 표현을 쓰지 않는다",
+   "alt": "한쪽으로 치우침, 서로 다름"
+  },
+  {
+   "id": "PREC_CLIQUE",
+   "category": "과잉 정밀",
+   "pattern": "클리크",
+   "scope": "word",
+   "reason": "과잉 정밀한 전문 용어를 쓰지 않는다",
+   "alt": "서로 모두 연결된 묶음"
+  },
+  {
+   "id": "PREC_JEONGBON",
+   "category": "과잉 정밀",
+   "pattern": "정본",
+   "scope": "word",
+   "reason": "과잉 정밀한 표현을 쓰지 않는다",
+   "alt": "기준 문서, 원본"
+  },
+  {
+   "id": "ASSERT_DIRECT",
+   "category": "단정형·의인화",
+   "pattern": "단도직입적",
+   "scope": "word",
+   "reason": "단정형 수사를 쓰지 않는다",
+   "alt": "먼저 결론부터 말하면"
+  },
+  {
+   "id": "ASSERT_SILENT",
+   "category": "단정형·의인화",
+   "pattern": "조용히\\s*(?:실패|깨지|깨진|무시)",
+   "scope": "word",
+   "reason": "의인화한 서술을 쓰지 않는다",
+   "alt": "오류 없이 실패한다, 경고 없이 무시한다"
+  },
+  {
+   "id": "ASSERT_NOBODY",
+   "category": "단정형·의인화",
+   "pattern": "아무도\\s*[^.!?\\n]{0,15}?(?:호출|사용|읽)[^.!?\\n]{0,12}?지\\s*않",
+   "scope": "word",
+   "reason": "과장한 단정 표현을 쓰지 않는다",
+   "alt": "호출하는 곳이 없다, 쓰는 곳이 없다"
+  },
+  {
+   "id": "ASSERT_HALVES",
+   "category": "단정형·의인화",
+   "pattern": "절반으로\\s*(?:줄인|줄였|줄이|만든|만들)",
+   "scope": "word",
+   "reason": "과장한 단정 표현을 쓰지 않는다",
+   "alt": "약 N% 줄인다 처럼 수치로 쓴다"
+  },
+  {
+   "id": "ASSERT_PERSONIFY",
+   "category": "단정형·의인화",
+   "pattern": "(?:검사|모듈|함수|두\\s*[가-힣]+)(?:이|가)\\s*의견이\\s*(?:달랐|갈렸)",
+   "scope": "word",
+   "reason": "사물을 사람처럼 쓰지 않는다",
+   "alt": "결과가 서로 달랐다"
+  },
+  {
+   "id": "ASSERT_LEAN",
+   "category": "단정형·의인화",
+   "pattern": "(?:가정|전제)에\\s*기대고\\s*있",
+   "scope": "word",
+   "reason": "의인화한 서술을 쓰지 않는다",
+   "alt": "가정을 바탕으로 한다, 전제로 삼는다"
+  },
+  {
+   "id": "DOUBLE_PASSIVE",
+   "category": "번역투·문체",
+   "pattern": "(?:되어|보여|쓰여|불려|불리어|잊혀|잡혀|풀려|닫혀|열려|나뉘어|놓여|바뀌어)(?:지[고는며면다었지니겠을]|진|질|집|졌|져)",
+   "scope": "any",
+   "noBoundary": true,
+   "reason": "이중 피동을 쓰지 않는다",
+   "alt": "능동형으로 쓴다. 예: 되어진다 -> 된다"
+  },
+  {
+   "id": "PASSIVE_EUIHAE",
+   "category": "번역투·문체",
+   "pattern": "에\\s*의해(?:서)?(?=\\s|[,.]|$)|에\\s*의한(?=\\s)",
+   "scope": "any",
+   "noBoundary": true,
+   "reason": "번역투 피동을 쓰지 않는다",
+   "alt": "행위 주체를 주어로 쓴다. 예: A에 의해 처리된다 -> A가 처리한다"
+  },
+  {
+   "id": "POSSIBLE_GEOT",
+   "category": "번역투·문체",
+   "pattern": "하는\\s*것이\\s*가능",
+   "scope": "any",
+   "noBoundary": true,
+   "reason": "번역투를 쓰지 않는다",
+   "alt": "~할 수 있다"
+  },
+  {
+   "id": "EUI_ISSEOSEO",
+   "category": "번역투·문체",
+   "pattern": "에\\s*있어서(?=\\s|[,.]|$)",
+   "scope": "any",
+   "noBoundary": true,
+   "reason": "번역투를 쓰지 않는다",
+   "alt": "~에서, ~할 때"
+  },
+  {
+   "id": "NOMINAL_VERB",
+   "category": "번역투·문체",
+   "pattern": "(?:검토|확인|분석|개발|적용|도입|테스트|배포|수정|개선|처리|작성)(?:을|를)?\\s*(?:진행|수행)(?:하|합|했|함|되|됩)",
+   "scope": "any",
+   "noBoundary": true,
+   "reason": "명사화와 형식동사를 합쳐 쓰지 않고 동사 하나로 쓴다",
+   "alt": "검토했다, 확인한다처럼 동사로 쓴다"
+  },
+  {
+   "id": "EUI_DAEHAN",
+   "category": "번역투·문체",
+   "pattern": "에\\s*대한\\s+(?:검토|확인|분석|논의|개선|수정|적용|처리|설명)",
+   "scope": "any",
+   "noBoundary": true,
+   "reason": "번역투를 쓰지 않고 목적어와 동사로 풀어쓴다",
+   "alt": "~를 검토하다"
+  },
+  {
+   "id": "TOO_MANY_EUI",
+   "category": "번역투·문체",
+   "scope": "count",
+   "pattern": "(?<![가-힣])([가-힣]+의)(?=\\s|$)",
+   "min": 3,
+   "exclusions": [
+    "회의",
+    "동의",
+    "주의",
+    "정의",
+    "편의",
+    "협의",
+    "논의",
+    "문의",
+    "임의",
+    "선의",
+    "악의",
+    "심의",
+    "결의",
+    "발의",
+    "건의",
+    "이의",
+    "항의",
+    "강의",
+    "예의",
+    "성의",
+    "본의",
+    "호의",
+    "대의",
+    "유의",
+    "의의",
+    "합의",
+    "제의",
+    "국의",
+    "공의",
+    "치의"
+   ],
+   "reason": "한 문장에 조사 '의'를 3회 이상 쓰지 않는다",
+   "alt": "'의'를 줄이고 명사를 바로 잇는다"
+  },
+  {
+   "id": "TOO_MANY_CLAUSES",
+   "category": "번역투·문체",
+   "scope": "count",
+   "pattern": "(?<![가-힣])[가-힣]+(?:하며|으며|는데|지만|므로|거나)(?=\\s|,)",
+   "min": 3,
+   "reason": "한 문장에 접속 어미를 3회 이상 쓰지 않는다",
+   "alt": "문장을 나눈다"
+  },
+  {
+   "id": "LONG_SENTENCE",
+   "category": "번역투·문체",
+   "scope": "length",
+   "max": 75,
+   "reason": "한 문장은 75자(공백 포함)를 넘기지 않는다",
+   "alt": "두 문장으로 나눈다"
+  },
+  {
+   "id": "ACRONYM_AD_HOC",
+   "category": "축약어",
+   "scope": "special",
+   "reason": "한국어 구 뒤에 즉석 약어를 괄호로 달지 않는다",
+   "alt": "약어 없이 풀어 쓴다"
+  },
+  {
+   "id": "ACRONYM_UNDEFINED",
+   "category": "축약어",
+   "scope": "special",
+   "reason": "표준 약어가 아니면 같은 문서에서 영문 전체 이름으로 먼저 정의한다",
+   "alt": "풀어 쓰거나 Full Name(약어)로 정의한다"
+  },
+  {
+   "id": "WEIRD_CHAR",
+   "category": "이상한 글자",
+   "scope": "special",
+   "reason": "한국어 문장에 한자·가나·키릴·떨어진 자모·깨진 글자·보이지 않는 글자를 섞지 않는다",
+   "alt": "한글로 쓴다"
+  }
+ ]
+}

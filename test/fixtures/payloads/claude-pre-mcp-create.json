@@ -1,0 +1,24 @@
+{
+  "session_id": "sess-test",
+  "transcript_path": "/work/transcript.jsonl",
+  "cwd": "C:\\work",
+  "permission_mode": "acceptEdits",
+  "tool_use_id": "toolu_test",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "mcp__notion__notion-create-pages",
+  "tool_input": {
+    "parent": {
+      "page_id": "x"
+    },
+    "pages": [
+      {
+        "title": "제목",
+        "content": "본문입니다."
+      }
+    ]
+  },
+  "mcp_server": {
+    "name": "notion",
+    "source": "dynamic"
+  }
+}

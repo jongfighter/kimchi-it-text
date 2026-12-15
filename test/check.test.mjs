@@ -1,0 +1,108 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { checkText } from '../lib/check.mjs';
+import { decodeBuffer } from '../lib/text.mjs';
+
+const ids = (t, o) => checkText(t, o).map((v) => v.id);
+const count = (t) => checkText(t).length;
+
+test('규칙 양성: 분류마다 1건 이상', () => {
+  const rows = [
+    ['ARCH_HARNESS', '이 하네스는 테스트를 돌린다.'],
+    ['ARCH_GATE', '배포 게이트를 통과한다.'],
+    ['IDIOM_BLAST', '폭발 반경을 줄였다.'],
+    ['LIT_GALLAE', '문제를 두 갈래로 나눈다.'],
+    ['LIT_SONBOTA', '코드를 손봤다.'],
+    ['LIT_READS_AS', '이 값은 오류로 읽힌다.'],
+    ['PREC_MUTATION', '뮤테이션 검증을 돌린다.'],
+    ['PREC_BYTE_EQUAL', '두 파일이 바이트 단위로 동일하다.'],
+    ['ASSERT_DIRECT', '단도직입적으로 말한다.'],
+    ['ASSERT_SILENT', '작업이 조용히 실패한다.'],
+    ['ASSERT_NOBODY', '아무도 이 함수를 호출하지 않는다.'],
+    ['ASSERT_HALVES', '시간을 절반으로 줄인다.'],
+    ['ASSERT_PERSONIFY', '두 검사가 의견이 달랐다.'],
+    ['ASSERT_LEAN', '이 설계는 가정에 기대고 있다.'],
+    ['DOUBLE_PASSIVE', '문서가 작성되어졌다.'],
+    ['DOUBLE_PASSIVE', '## 값이 바뀌어진다'],
+    ['NOMINAL_VERB', '| 캐시 | 코드 검토를 진행했다 |'],
+    ['DOUBLE_PASSIVE', '결과가 이렇게 되어진다.'],
+    ['DOUBLE_PASSIVE', '화면에 표가 보여진다.'],
+    ['DOUBLE_PASSIVE', '글이 쓰여진다.'],
+    ['DOUBLE_PASSIVE', '값이 바뀌어진다.'],
+    ['DOUBLE_PASSIVE', '이름이 불려진다.'],
+    ['DOUBLE_PASSIVE', '기억이 잊혀진다.'],
+    ['DOUBLE_PASSIVE', '범인이 잡혀진다.'],
+    ['DOUBLE_PASSIVE', '문제가 풀려진다.'],
+    ['DOUBLE_PASSIVE', '문이 닫혀진다.'],
+    ['DOUBLE_PASSIVE', '문이 열려진다.'],
+    ['DOUBLE_PASSIVE', '팀이 나뉘어진다.'],
+    ['DOUBLE_PASSIVE', '책이 놓여진다.'],
+    ['PASSIVE_EUIHAE', '담당자에 의해 처리된다.'],
+    ['POSSIBLE_GEOT', '배포하는 것이 가능하다.'],
+    ['EUI_ISSEOSEO', '운영에 있어서 중요하다.'],
+    ['NOMINAL_VERB', '캐시 검토를 진행하였다.'],
+    ['EUI_DAEHAN', '캐시에 대한 검토가 끝났다.'],
+    ['TOO_MANY_EUI', '사용자 요청의 인증 토큰의 만료 시간의 검증을 한다.'],
+    ['TOO_MANY_CLAUSES', '서버가 켜지며 요청이 들어오는데 처리는 되지만 응답은 느리므로 확인한다.'],
+    ['LONG_SENTENCE', '이 문장은 일부러 길게 쓰고 있어서 공백을 포함해 칠십오 자를 훌쩍 넘기며 읽는 사람이 숨을 쉴 곳을 찾기 어려워진다 정말로 길다 길다 길다.'],
+  ];
+  for (const [id, text] of rows) assert.ok(ids(text).includes(id), `${id}: ${text}`);
+});
+
+test('오탐 공격: 0건', () => {
+  for (const t of [
+    '그 팀이 되어 지원한다.',
+    '화면이 보여 줬다.',
+    '수정본을 API 게이트웨이 문서와 진도표에 첨부했다.',
+    'GraphQL 뮤테이션을 호출한다.',
+    '테스트는 개발총괄이 맡는다.',
+    '델리게이트와 어그리게이트를 구분한다.',
+    '두 가지 기준으로 나눈다.',
+  ]) assert.equal(count(t), 0, t);
+  assert.equal(count('두 축으로 나눈다.'), 1);
+});
+
+test('축약어: 즉석·표준·정의', () => {
+  const rows = [
+    ['초기 검증(IV)을 한다.', 1],
+    ['API 응답이 PR #12에서 바뀌었다.', 0],
+    ['Horizontal Pod Autoscaler(HPA)를 켠다. HPA가 늘었다.', 0],
+    ['HPA가 늘었다.', 1],
+    ['WIP: [FE] 로그인 화면 수정', 0],
+    ['PROJ-123 이슈를 v2.1.0에서 고쳤다.', 0],
+  ];
+  for (const [t, n] of rows) assert.equal(count(t), n, t);
+});
+
+test('이상한 글자', () => {
+  for (const t of ['이 方法은 빠르다.', '検증한다.', '값이 ㅎ 이다.', '깨진 글자 � 가 있다.', '숨은​글자가 있다.', '이 문장은 Привет 가 섞였다.']) {
+    assert.ok(ids(t).includes('WEIRD_CHAR'), t);
+  }
+  for (const t of ['서울ㆍ부산을 잇는다.', '👨‍👩‍👧 가족이 모였다.']) assert.equal(count(t), 0, t);
+});
+
+test('코드·frontmatter·범위 밖 제외, 표·제목 적용', () => {
+  assert.equal(count('```\n// 하네스 초기화\n```\n'), 0);
+  assert.equal(count('설명은 `하네스`에 있다.'), 0);
+  assert.equal(count('---\ntitle: 하네스\n---\n본문이다.\n'), 0);
+  assert.equal(count('---\r\ntitle: 하네스\r\n---\r\n본문이다.\r\n'), 0);
+  assert.equal(count('Only English harness text here.\n'), 0);
+  assert.equal(count('| 항목 | 설명 |\n|---|---|\n| 폭발 반경 | 크다 |\n'), 1);
+  assert.equal(count('# 하네스 설계\n'), 1);
+  const long = '이 문장은 일부러 길게 쓰고 있어서 공백을 포함해 칠십오 자를 훌쩍 넘기며 읽는 사람이 숨을 쉴 곳을 찾기 어려워진다 정말로 길다 길다 길다.';
+  assert.equal(count(`| 항목 | 설명 |\n|---|---|\n| a | ${long} |\n`), 0);
+  assert.equal(count('긴 문장 `' + 'x'.repeat(100) + '` 이다.'), 0);
+});
+
+test('Edit 부분 검사: 바뀐 줄 범위만 보고', () => {
+  const doc = '첫 줄은 하네스를 쓴다.\n\n둘째 줄은 깨끗하다.\n';
+  assert.equal(checkText(doc, { ranges: [[3, 3]] }).length, 0);
+  assert.equal(checkText(doc, { ranges: [[1, 1]] }).length, 1);
+  assert.equal(checkText('```\n하네스\n```\n', { ranges: [[2, 2]] }).length, 0);
+});
+
+test('인코딩: BOM과 CRLF, 깨진 바이트', () => {
+  const bom = decodeBuffer(Buffer.from('\ufeff---\r\ntitle: 하네스\r\n---\r\n본문이다.\r\n', 'utf8'));
+  assert.equal(count(bom), 0);
+  assert.equal(decodeBuffer(Buffer.from([0xff, 0xfe, 0xff, 0xfe, 0xfd, 0xff, 0xc3, 0x28])), null);
+});

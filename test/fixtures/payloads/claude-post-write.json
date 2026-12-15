@@ -1,0 +1,21 @@
+{
+  "session_id": "sess-test",
+  "transcript_path": "/work/transcript.jsonl",
+  "cwd": "C:\\work",
+  "permission_mode": "acceptEdits",
+  "tool_use_id": "toolu_test",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "C:\\work\\docs\\a.md",
+    "content": "첫 문장입니다. 둘째 문장입니다.\n"
+  },
+  "tool_response": {
+    "type": "create",
+    "filePath": "C:\\work\\docs\\a.md",
+    "content": "첫 문장입니다. 둘째 문장입니다.\n",
+    "structuredPatch": [],
+    "originalFile": null,
+    "userModified": false
+  }
+}
