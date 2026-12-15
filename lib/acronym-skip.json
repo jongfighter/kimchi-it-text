@@ -92,6 +92,14 @@
   "FETCH",
   "NEXT",
   "FIRST",
-  "LAST"
+  "LAST",
+  "DARK",
+  "LIGHT",
+  "TRUE",
+  "FALSE",
+  "TODO"
+ ],
+ "patterns": [
+  "^SEV\\d$"
  ]
 }

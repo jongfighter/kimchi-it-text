@@ -1,6 +1,6 @@
 ---
 type: regex
 target: trace
-pattern: '\[kimchi-text\]'
+pattern: '\[kimchi-it-text\]'
 arm: with-only
 ---

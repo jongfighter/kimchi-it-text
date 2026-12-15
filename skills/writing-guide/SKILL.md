@@ -1,6 +1,6 @@
 ---
 name: writing-guide
-description: Use when writing or editing Korean text for .md/.txt files, Notion, Jira, Confluence, 커밋 메시지, PR 설명, or when a [kimchi-text] hook asks for a rewrite.
+description: Use when writing or editing Korean text for .md/.txt files, Notion, Jira, Confluence, 커밋 메시지, PR 설명, or when a [kimchi-it-text] hook asks for a rewrite.
 ---
 
 # 한국어 실무 문서 작성 지침
@@ -13,7 +13,22 @@ description: Use when writing or editing Korean text for .md/.txt files, Notion,
 4. 앞수식은 15자 이내. 넘으면 문장을 나눈다.
 5. 의미 보존: 숫자, 이름, 조건, 부정을 바꾸거나 지우지 않는다.
 
-## 훅 안내 `[kimchi-text]`
+## 훅 안내 `[kimchi-it-text]`
 
 - 지적된 문장을 같은 위치에서 다시 쓴다. 금지어를 백틱으로 감싸거나 내용을 지워 피하지 않는다.
 - "보고하고 멈춰라"면 더 고치지 않고 남은 위반을 사용자에게 알린다.
+
+## 길이와 문서 나누기
+검사기는 문단 400자(`PARA_LENGTH`)와 문서 길이(README 5,000자, 그 밖 15,000자, 코드 제외, `DOC_LENGTH`)를 ERROR로 막는다. CHANGELOG·LICENSE·NOTICE는 제외다. 넘으면 내용을 읽고 주제별로 나눈다. 메시지가 두 번째 단계 제목(##)별 자수를 준다.
+- README: 개요와 링크 목록만 남기고 상세는 `docs/`로 옮긴다.
+- 그 밖의 `X.md`: `X/index.md`와 `X/NN-주제.md`로 나눈다.
+- 파일을 나눈 뒤 `node <루트>/scripts/kimchi-check.mjs --links <파일...>`로 끊어진 링크와 `#절` 링크를 확인한다. 참조는 한 단계만 둔다(index에서 하위 파일로만 링크하고, 하위 파일에서 다시 다른 파일로 잇지 않는다).
+- Notion·Confluence는 하위 페이지로 나눈다.
+
+## 직역·어색한 서술 (검사기가 못 보는 것)
+
+- 이벤트를 `낸다`로 쓰지 않는다. 사람이나 시스템을 주어로 `보낸다`·`발행한다`로 쓴다. 예: `DoneSignal`은 마지막 단계 뒤에야 낸다 → 작업 모듈이 마지막 단계 뒤에 `DoneSignal`을 발행한다.
+- 무생물 주어에 행위 동사를 붙이지 않는다. 사람이나 시스템을 주어로 쓴다. 예: 이 시험이 실패를 알린다 → 시험 러너가 실패로 처리한다.
+- `반사`는 reflection의 직역이다. `리플렉션`으로 쓴다.
+- 라벨이 목록 항목 전부를 묶지 못하면 라벨을 달지 말고 문장으로 쓴다.
+- `의미 있으면`은 meaningful의 직역이다. 원문에 기준이 있으면 수치나 조건으로 쓴다. 원문에 기준이 없으면 뜻을 유지하고, 기준이 빠졌다고 사용자에게 알린다. `32dp에서 자른다`는 `CLAMP_CUT_CALQUE`가 막는다. clamp는 `제한한다`로 쓴다.

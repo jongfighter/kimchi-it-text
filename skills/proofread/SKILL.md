@@ -15,4 +15,8 @@ description: Use when the user asks to proofread or polish an existing Korean do
 
 셸이 없으면 원본 사본을 두고 `proofreader`에게 문서와 writing-guide 경로를 준다. 그다음 `meaning-checker`에게 원본과 교정본 경로를 주어 빠진 사실을 되살린다.
 
-이름으로 서브에이전트를 부를 수 없으면(Codex) `agents/<이름>.md`를 일반 서브에이전트에 넘기고, 없으면 직접 수행한다.
+이름으로 서브에이전트를 부를 수 없으면(Codex) `agents/<이름>.md`를 일반 서브에이전트에 넘기고, 없으면 직접 맡는다.
+
+문서가 길이 기준(README 5,000자, 그 밖 15,000자, 문단 400자)을 넘으면 `DOC_LENGTH`·`PARA_LENGTH`가 ERROR로 남는다. 교정 중에 문서를 나누지 말고 `n`에 남겨 사용자에게 알린다. 나누는 일은 사용자가 요청했을 때 writing-guide의 분할 방법을 따른다.
+
+교정 때 검사기가 못 보는 직역도 고친다. 이벤트 `낸다` → `보낸다`·`발행한다`, 무생물 주어 → 사람이나 시스템 주어, `반사` → `리플렉션`, 항목 전부를 묶지 못하는 라벨 → 문장. 예: `이 함수가 값을 낸다` → `호출한 쪽이 이 함수로 값을 얻는다`.
