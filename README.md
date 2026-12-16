@@ -47,7 +47,7 @@ agy plugin install jongfighter/kimchi-it-text
 
 ## 등급
 
-ERROR만 차단한다. WARN과 STYLE은 차단하지 않는 참고 안내다(Codex는 안내 경로를 검증하지 못해 ERROR 차단만 한다). 표지는 `[E]`, `[W]`, `[S]`다. 규칙 판정은 `lib/*.json`에 있다. 0.0.3과 0.0.4의 상세 규칙은 `docs/history.md`에 있다.
+ERROR만 차단한다. WARN과 STYLE은 차단하지 않는 참고 안내다(Codex는 안내 경로를 검증하지 못해 ERROR 차단만 한다). 표지는 `[E]`, `[W]`, `[S]`다. 규칙 판정은 `lib/*.json`에 있다.
 
 ## 0.0.5 변경: 서식 검사
 
