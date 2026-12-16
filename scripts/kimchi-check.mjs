@@ -6,6 +6,7 @@
 //   --snapshot <파일>        파일을 임시 폴더에 복사하고 사본 경로만 출력한다.
 //   --links <파일...>        끊어진 상대 링크·이미지·#절 링크를 줄 번호와 함께 stderr에 쓴다(GitHub 절 주소 규칙). 문서를 나눈 뒤 실행한다. 끊긴 것이 있으면 종료 코드 1.
 //   --facts <전> <후>        사라진 사실을 JSON {n, lost:[...]}로 출력한다(있으면 종료 코드 1).
+//   --cv                     문장 길이 변동계수(STYLE_CV)도 본다. 기본에서는 뺀다(따르다 문장이 나빠진 사례).
 // 기본은 stderr에 "[줄] [등급] [규칙ID] 문맥 -> 대체어 / 가이드"와 요약(등급별 건수, 문단 점수 상위 3, 재작성 권고)을 쓴다.
 // --json은 stdout에 같은 내용을 {n, c:{ERROR,WARN,STYLE}, v:[{id,s,l,m}], r:{규칙ID: "이유. 대체: ..."}, top:[{l,e,p}], rw:[{l,e,p}]}로 쓴다(경로 없음).
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { checkText } from '../lib/check.mjs';
 import { decodeBuffer } from '../lib/text.mjs';
-import { formatCli, formatSummary, noteViolation, noteClean, STOP_AT } from '../lib/feedback.mjs';
+import { formatCli, formatSummary, noteViolation, noteClean, STOP_AT, TAG } from '../lib/feedback.mjs';
 import { counts, topParagraphs, rewriteParas } from '../lib/score.mjs';
 import { fixFile } from '../lib/fixes.mjs';
 import { lostFacts } from '../lib/facts.mjs';
@@ -41,7 +42,7 @@ const stateKey = (f) => `verify:${path.resolve(f)}`;
 
 // 한 파일의 검사 결과: --json 출력과 같은 모양
 function report(text, extra = {}, file = '') {
-  const found = text == null ? [] : [...checkText(text), ...(file ? lengthCheck(text, { file }).errors : [])];
+  const found = text == null ? [] : [...checkText(text, { file }), ...(file ? lengthCheck(text, { file }).errors : [])];
   const v = [];
   const r = {};
   for (const x of found) {
@@ -122,7 +123,7 @@ for (const f of files) {
   let text;
   try { text = readText(f); } catch { console.error(`${f}: 읽을 수 없음`); bad++; continue; }
   if (text == null) continue;
-  const found = [...checkText(text), ...(f === '-' ? [] : lengthCheck(text, { file: f }).errors)];
+  const found = [...checkText(text, { file: f === '-' ? '' : f, cv: has('--cv') }), ...(f === '-' ? [] : lengthCheck(text, { file: f }).errors)];
   if (!json && found.length) console.error(`== ${f}`);
   for (const x of found) {
     if (json) {

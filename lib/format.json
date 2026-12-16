@@ -1,0 +1,34 @@
+{
+ "mermaidTypes": [
+  "graph", "flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "journey", "gantt", "pie",
+  "quadrantChart", "requirementDiagram", "gitGraph", "mindmap", "timeline", "sankey", "xychart", "block", "packet",
+  "kanban", "architecture", "radar", "treemap", "zenuml", "C4Context", "C4Container", "C4Component", "C4Dynamic", "C4Deployment"
+ ],
+ "txtSkipName": "^(?:requirements[\\w.-]*|constraints[\\w.-]*|cmakelists|llms(?:-full)?|robots|sitemap|humans|ads|security|license|licence|notice|copying|authors|contributors|version|manifest|package-lock|pip-freeze)\\.txt$",
+ "txtWidth": 80,
+ "boldPerThousand": 5,
+ "boldMinChars": 1000,
+ "boldMinCount": 3,
+ "notionTags": [
+  "callout", "toggle", "table-of-contents", "columns", "column", "table", "colgroup", "col", "tr", "td", "th", "mention-user", "mention-page", "mention-database", "mention-data-source", "mention-agent", "mention-date", "mention", "date", "page", "database", "data-source", "span", "synced_block", "synced_block_reference", "audio", "video", "file", "pdf", "image", "embed", "br", "empty-block", "unknown", "ancestor-path", "parent-page", "properties", "content", "meeting-notes", "equation", "notes", "transcript", "template", "link-preview", "bookmark"
+ ],
+ "htmlTags": [
+  "a", "abbr", "article", "aside", "b", "blockquote", "body", "button", "canvas", "center", "cite", "code", "dd", "del", "dfn",
+  "div", "dl", "dt", "em", "figure", "figcaption", "font", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header",
+  "hr", "html", "i", "iframe", "img", "input", "ins", "kbd", "label", "li", "link", "main", "mark", "nav", "ol", "option", "p", "pre",
+  "script", "section", "select", "small", "strong", "style", "svg", "tbody", "textarea", "tfoot", "thead", "u", "ul", "var"
+ ],
+ "rules": {
+  "FMT_TABLE_COLS": { "severity": "WARN", "category": "서식", "reason": "표의 머리 행·구분 행·본문 행 칸 수가 맞지 않는다", "alt": "모든 행의 `|` 개수를 머리 행과 맞춘다", "short": "표 칸 수" },
+  "FMT_MERMAID_UNFENCED": { "severity": "WARN", "category": "서식", "reason": "mermaid 문법이 mermaid 코드 블록 밖에 있다", "alt": "```mermaid 블록 안에 넣는다", "short": "mermaid 블록 밖" },
+  "FMT_MERMAID_TYPE": { "severity": "WARN", "category": "서식", "reason": "mermaid 블록의 첫 줄이 다이어그램 종류가 아니다", "alt": "첫 줄에 graph TD, sequenceDiagram 같은 종류를 쓴다", "short": "mermaid 종류" },
+  "FMT_ASCII_UNFENCED": { "severity": "WARN", "category": "서식", "reason": "박스 그림이 코드 블록 밖에 있어 공백과 줄바꿈이 깨진다", "alt": "``` 코드 블록 안에 넣는다", "short": "박스 그림 블록 밖" },
+  "FMT_ASCII_HANGUL": { "severity": "WARN", "category": "서식", "reason": "박스 그림 안의 한글은 폭이 달라 테두리가 어긋난다", "alt": "박스를 그리지 말고 한글 용어를 화살표 줄(`가 -> 나`)로 쓴다", "short": "박스 안 한글" },
+  "FMT_TXT_MARKUP": { "severity": "WARN", "category": "서식", "reason": ".txt에서는 마크다운 문법이 기호 그대로 보인다", "alt": "제목은 줄 하나와 빈 줄로, 강조는 문장으로, 표는 `항목: 값` 목록으로 쓴다", "short": "txt 마크다운" },
+  "FMT_TXT_WIDTH": { "severity": "WARN", "category": "서식", "reason": "그림·표 줄이 표시 폭 80칸을 넘는다(한글 2칸)", "alt": "칸 폭을 줄이거나 표를 나눈다", "short": "txt 그림 폭" },
+  "EMOJI": { "severity": "ERROR", "category": "서식", "reason": "이모지는 제목·본문·목록·커밋에 쓰지 않는다(Notion callout icon 속성만 허용)", "alt": "이모지를 지우고 단어로 쓴다", "short": "이모지" },
+  "BOLD_DENSE": { "severity": "ERROR", "category": "서식", "reason": "굵은 글씨가 1천 자당 5개를 넘는다", "alt": "굵게 하지 않아도 읽히는 곳은 일반 글씨로 쓰고, 구분은 제목으로 한다", "short": "굵은 글씨 과다" },
+  "PUB_CONFLUENCE_MERMAID": { "severity": "ERROR", "category": "발행 서식", "reason": "Confluence 본문은 mermaid를 그리지 않고 코드로 보인다", "alt": "표·목록·코드 블록 안 ASCII로 바꾼다", "short": "Confluence mermaid" },
+  "PUB_NOTION_HTML": { "severity": "ERROR", "category": "발행 서식", "reason": "Notion 본문의 허용되지 않은 HTML 태그는 글자 그대로 보이거나 저장이 거부된다", "alt": "Notion 마크다운(callout, toggle, table-of-contents, 표, 목록)으로 바꾼다", "short": "Notion HTML" }
+ }
+}

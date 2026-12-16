@@ -1,5 +1,8 @@
 {
  "_note": "사람 문서 1,000자당 검출 비율 대비 AI 문서 비율(lift, 클수록 AI 문서에 치우침). 안내 규칙 순위에 쓴다. 기준 묶음 본문은 저장소에 없다.",
+ "front": [
+  "FMT_"
+ ],
  "demote": [
   "ACRONYM_AD_HOC",
   "ACRONYM_UNDEFINED",

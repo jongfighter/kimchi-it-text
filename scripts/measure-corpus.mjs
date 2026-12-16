@@ -42,7 +42,7 @@ for (const it of list) {
   else if (it.sha256 && it.sha256 !== sha) problems.push(`${it.domain}/${it.id}.md sha256 불일치`);
   else if (!it.sha256) problems.push(`${it.domain}/${it.id}.md sha256 없음`);
   const chars = [...text].length;
-  const found = checkText(text);
+  const found = checkText(text, { file });
   const lines = text.split(/\r?\n/);
   for (const k of ['all', `split:${it.split}`, `domain:${it.domain}`, `split:${it.split}/domain:${it.domain}`]) {
     const b = at(k);

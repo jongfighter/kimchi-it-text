@@ -14,7 +14,7 @@ test('오탐 묶음: 정상 IT·데이터 문단은 ERROR 0건', () => {
 });
 
 test('정탐 샘플: AI식 보고서에서 기대 규칙이 의도한 줄에 나온다', () => {
-  const found = checkText(fx('ai-report.md'));
+  const found = checkText(fx('ai-report.md'), { cv: true });
   const expected = JSON.parse(fx('ai-report.expected.json'));
   const sev = expected._severity;
   for (const [id, at] of Object.entries(expected)) {

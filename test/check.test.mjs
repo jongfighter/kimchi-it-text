@@ -90,7 +90,8 @@ test('이상한 글자', () => {
   for (const t of ['이 方法은 빠르다.', '検증한다.', '값이 ㅎ 이다.', '깨진 글자 � 가 있다.', '숨은​글자가 있다.', '이 문장은 Привет 가 섞였다.']) {
     assert.ok(ids(t).includes('WEIRD_CHAR'), t);
   }
-  for (const t of ['서울ㆍ부산을 잇는다.', '👨‍👩‍👧 가족이 모였다.', '하하ㅋㅋㅋ 좋다ㅠㅠ 그렇다.', '<ㅇㅅㅇ> 행사를 연다.']) assert.equal(count(t), 0, t);
+  for (const t of ['서울ㆍ부산을 잇는다.', '하하ㅋㅋㅋ 좋다ㅠㅠ 그렇다.', '<ㅇㅅㅇ> 행사를 연다.']) assert.equal(count(t), 0, t);
+  assert.deepEqual(ids('👨‍👩‍👧 가족이 모였다.'), ['EMOJI']); // 이모지 안의 ZWJ는 이상한 글자가 아니다
   assert.equal(count('값이 ㅈㄹ 이다.'), 1);
   assert.equal(checkText('끝에 남은 글자다.\u200B')[0].severity, 'WARN'); // 줄 끝 보이지 않는 글자는 복사 잔여물이라 WARN
 });

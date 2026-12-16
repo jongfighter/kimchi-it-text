@@ -1,6 +1,6 @@
 {
   "name": "kimchi-it-text",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Korean AI-text proofreading hooks for Claude Code, Codex CLI and Antigravity CLI",
   "type": "module",
   "license": "MIT",

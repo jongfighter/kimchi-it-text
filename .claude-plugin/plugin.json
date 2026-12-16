@@ -1,6 +1,6 @@
 {
   "name": "kimchi-it-text",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "AI가 쓴 한국어 문서를 사람이 쓴 실무 문서처럼 다듬도록 문서 저장, 커밋, 게시 시점에 검사하고 수정을 요구한다.",
   "author": { "name": "jongfighter" },
   "license": "MIT",
